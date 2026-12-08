@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Business Hub — Online Business Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #5C1A2B;
+      --primary-dark: #42101D;
+      --primary-light: #7A263C;
+      --bg: #F7F2EB;
+      --card: #FFFDF9;
+      --card-alt: #FBF7F1;
+      --text: #231815;
+      --text-muted: #6E5D57;
+      --accent: #C59B5F;
+      --accent-soft: #F3E9D8;
+      --border: #E6DDD0;
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 280px;
+      background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #FFFDF9;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 18px;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .brand-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 20px;
+    }
+
+    .logo-circle {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 2.5px solid var(--accent);
+      background: radial-gradient(circle at 30% 30%, #F7E8CF, #D6B27C);
+      color: #3D1A10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s;
+    }
+    .logo-circle:hover { transform: scale(1.04); }
+    .logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .logo-monogram {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+      color: #4A1C12;
+    }
+    .logo-sub {
+      font-size: 8px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-top: 3px;
+      color: #4A1C12;
+    }
+    .logo-hint {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 8px;
+    }
+
+    .brand-title {
+      font-family: var(--font-heading);
+      font-size: 17px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .nav-group-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: rgba(255, 255, 255, 0.55);
+      margin: 14px 10px 6px;
+      font-weight: 600;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
+      margin-bottom: 3px;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+    }
+    .nav-item:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    .nav-item.active {
+      background: var(--bg);
+      color: var(--primary);
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .side-btn {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.2s;
+    }
+    .side-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .side-btn.gold {
+      background: var(--accent);
+      color: #231815;
+      border-color: var(--accent);
+    }
+
+    /* MAIN CONTENT */
+    .main {
+      margin-left: 280px;
+      flex: 1;
+      padding: 26px 34px 60px;
+      max-width: calc(100vw - 280px);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      min-width: 280px;
+      gap: 8px;
+    }
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--text);
+      width: 100%;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-accent {
+      background: var(--accent-soft);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .page-title {
+      font-family: var(--font-heading);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+    .page-subtitle {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .tab-pill {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .hero-banner {
+      background: linear-gradient(120deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #FFFDF9;
+      padding: 24px 28px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 8px 24px rgba(92, 26, 43, 0.14);
+    }
+    .hero-banner h2 { font-family: var(--font-heading); font-size: 24px; margin-bottom: 6px; }
+    .hero-banner p { font-size: 14px; opacity: 0.9; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-family: var(--font-heading);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 8px 0 10px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 22px;
+      margin-bottom: 26px;
+    }
+
+    .big-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .big-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .card-title { font-family: var(--font-heading); font-size: 21px; font-weight: 700; color: var(--text); }
+    .card-meta { font-size: 13.5px; color: var(--text-muted); margin-top: 4px; }
+
+    .badge { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .badge-active { background: #E3F1E8; color: #1E5631; }
+    .badge-prep { background: #F5EBD9; color: #8A5A19; }
+    .badge-bordo { background: #F4E3E7; color: var(--primary); }
+
+    .card-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      background: var(--card-alt);
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .stat-mini span { display: block; font-size: 11.5px; color: var(--text-muted); }
+    .stat-mini strong { font-size: 15px; color: var(--text); }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .add-card-box {
+      border: 2.5px dashed var(--accent);
+      background: rgba(255, 253, 249, 0.55);
+      border-radius: 16px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      cursor: pointer;
+      transition: 0.2s;
+      color: var(--primary);
+    }
+    .add-card-box:hover { background: var(--accent-soft); transform: translateY(-2px); }
+    .add-plus {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: var(--primary); color: #fff; font-size: 28px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+    }
+    .add-card-box h3 { font-family: var(--font-heading); font-size: 20px; margin-bottom: 4px; }
+    .add-card-box p { font-size: 13.5px; color: var(--text-muted); }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(170px, 1fr));
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+    .day-col {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      min-height: 360px;
+    }
+    .day-header {
+      font-weight: 700; font-size: 14px; color: var(--primary);
+      padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between;
+    }
+    .slot-item {
+      background: var(--card-alt); border: 1px solid var(--border);
+      border-left: 4px solid var(--primary); border-radius: 10px;
+      padding: 10px; margin-bottom: 10px; font-size: 12.5px;
+    }
+    .slot-time { font-weight: 700; color: var(--text-muted); font-size: 11px; margin-bottom: 4px; }
+    .slot-tag {
+      display: inline-block; padding: 2px 8px; border-radius: 6px;
+      background: var(--primary); color: #fff; font-size: 10.5px; font-weight: 700; margin-top: 6px;
+    }
+
+    /* MESEČNI KALENDAR OBJAVA */
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+    }
+    .month-day-name {
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--primary);
+      padding: 8px 0;
+      text-transform: uppercase;
+    }
+    .month-cell {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      min-height: 125px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .month-cell:hover { border-color: var(--primary); background: var(--card-alt); }
+    .month-cell.empty { background: transparent; border: 1px dashed var(--border); cursor: default; }
+    .cell-date { font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; }
+    .cal-event { background: var(--primary); color: #fff; font-size: 11.5px; padding: 4px 7px; border-radius: 6px; line-height: 1.25; }
+    .cal-event.email { background: var(--accent); color: #231815; font-weight: 600; }
+
+    .todo-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 16px; background: var(--card-alt); border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 10px;
+    }
+    .todo-left { display: flex; align-items: center; gap: 12px; }
+    .todo-left input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; }
+    .done-text { text-decoration: line-through; opacity: 0.6; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(35, 24, 21, 0.55);
+      display: none; align-items: center; justify-content: center; z-index: 999; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      width: 100%; max-width: 560px; padding: 28px; max-height: 90vh; overflow-y: auto;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); font-family: var(--font-body); font-size: 14px; color: var(--text);
+    }
+    .form-group textarea { min-height: 90px; resize: vertical; }
+    .color-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    @media (max-width: 960px) {
+      .sidebar { position: static; width: 100%; }
+      body { flex-direction: column; }
+      .main { margin-left: 0; max-width: 100%; padding: 20px; }
+      .cards-grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div class="logo-circle" id="logoCircle" title="Klikni da učitaš logo" onclick="document.getElementById('logoInput').click()">
+        <div id="logoFallback">
+          <div class="logo-monogram">CH</div>
+          <div class="logo-sub">Creator Hub</div>
+        </div>
+      </div>
+      <input type="file" id="logoInput" accept="image/*" style="display:none" onchange="uploadLogo(event)">
+      <div class="brand-title" id="brandNameDisplay">Creator Business Hub</div>
+      <div class="logo-hint">Klikni na krug za izmenu logotipa</div>
+    </div>
+
+    <div class="nav-group-label">Komanda & Strategija</div>
+    <button class="nav-item active" onclick="navigate('home', this)">Komandni centar</button>
+    <button class="nav-item" onclick="navigate('goals', this)">Ciljevi (Dan → Godina)</button>
+
+    <div class="nav-group-label">Ponuda & Prodaja</div>
+    <button class="nav-item" onclick="navigate('courses', this)">Kursevi</button>
+    <button class="nav-item" onclick="navigate('products', this)">Proizvodi & Promptovi</button>
+    <button class="nav-item" onclick="navigate('launches', this)">Datumi lansiranja</button>
+
+    <div class="nav-group-label">Sadržaj & Komunikacija</div>
+    <button class="nav-item" onclick="navigate('social', this)">Nedeljni plan & Batch</button>
+    <button class="nav-item" onclick="navigate('calendar', this)">Kalendar objava</button>
+    <button class="nav-item" onclick="navigate('newsletter', this)">E-mail & Newsletter</button>
+
+    <div class="sidebar-footer">
+      <button class="side-btn gold" onclick="openThemeModal()">Boje (HEX), Fontovi & Logo</button>
+      <button class="side-btn" id="demoToggleBtn" onclick="toggleDemoMode()">Režim: Demo Primeri (ON)</button>
+      <button class="side-btn" onclick="exportBackup()">Sačuvaj Backup (JSON)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="globalSearch" placeholder="Pretraži kurseve, promptove, objave..." oninput="renderCurrentView()" />
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-accent" onclick="openThemeModal()">🎨 HEX & Fontovi</button>
+        <button class="btn btn-primary" onclick="openQuickAddModal()">+ Brzo dodaj</button>
+      </div>
+    </div>
+
+    <div id="viewContainer"></div>
+  </main>
+
+  <div class="modal-backdrop" id="formModal">
+    <div class="modal-box" id="formModalContent"></div>
+  </div>
+
+  <div class="modal-backdrop" id="themeModal">
+    <div class="modal-box">
+      <div class="card-top" style="margin-bottom:16px;">
+        <div>
+          <h2 class="card-title">Boje (HEX), Fontovi & Brend</h2>
+          <p class="card-meta">Prilagodi izgled radnog prostora u nekoliko sekundi</p>
+        </div>
+        <button class="btn" onclick="closeModal('themeModal')">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>Gotove teme</label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" onclick="applyPreset('#5C1A2B','#42101D','#F7F2EB','#FFFDF9','#C59B5F')">Bordo & Bež</button>
+          <button class="btn" onclick="applyPreset('#3B4D3B','#263326','#F6F3EC','#FFFDF9','#C59B5F')">Ivory & Sage</button>
+          <button class="btn" onclick="applyPreset('#2B1E1A','#1A120F','#F5EFE6','#FFFDF9','#D4A359')">Espresso & Zlato</button>
+        </div>
+      </div>
+
+      <div class="color-row">
+        <div class="form-group"><label>Glavna boja (HEX)</label><input type="text" id="hexPrimary" value="#5C1A2B" oninput="updateCustomColors()" /></div>
+        <div class="form-group"><label>Pozadina (HEX)</label><input type="text" id="hexBg" value="#F7F2EB" oninput="updateCustomColors()" /></div>
+        <div class="form-group"><label>Kartice (HEX)</label><input type="text" id="hexCard" value="#FFFDF9" oninput="updateCustomColors()" /></div>
+        <div class="form-group"><label>Akcenat (HEX)</label><input type="text" id="hexAccent" value="#C59B5F" oninput="updateCustomColors()" /></div>
+      </div>
+
+      <div class="form-group">
+        <label>Fontovi</label>
+        <select id="fontSelector" onchange="updateFonts()">
+          <option value="'Playfair Display', serif|'Plus Jakarta Sans', sans-serif">Playfair Display + Plus Jakarta Sans</option>
+          <option value="'Cormorant Garamond', serif|'Inter', sans-serif">Cormorant Garamond + Inter</option>
+          <option value="'DM Serif Display', serif|'DM Sans', sans-serif">DM Serif Display + DM Sans</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Naziv radnog prostora / brenda</label>
+        <input type="text" id="brandNameInput" value="Creator Business Hub" oninput="updateBrandName(this.value)" />
+      </div>
+
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="btn btn-primary" onclick="closeModal('themeModal')">Sačuvaj</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const defaultData = {
+      demoMode: true,
+      bannerQuote: "Jasni sistemi, fokusirani dani i organizovana prodaja digitalnih proizvoda.",
+      moneyActions: [
+        { id: 1, type: "Prodaja", text: "Poslati podsetnik za aktuelni paket ili kurs", done: false },
+        { id: 2, type: "Publika", text: "Objaviti kratak video / Reel sa jasnim pozivom na akciju", done: false },
+        { id: 3, type: "Proizvod", text: "Dodati novu lekciju ili nove promptove u katalog", done: false }
+      ],
+      goals: {
+        Dnevni: [
+          { id: 101, title: "Pripremiti 1 objavu i 1 korisnu lekciju/prompt", progress: 50, target: "1 / 1 komplet" }
+        ],
+        Nedeljni: [
+          { id: 201, title: "Objaviti nedeljni sadržaj i poslati 1 Newsletter", progress: 60, target: "60% plana" }
+        ],
+        Mesečni: [
+          { id: 301, title: "Ostvariti planirani mesečni prihod od prodaje", progress: 55, target: "55% cilja" }
+        ],
+        Tromesečni: [
+          { id: 401, title: "Lansirati glavni paket ili kurs sa kampanjom", progress: 45, target: "U pripremi" }
+        ],
+        Polugodišnji: [
+          { id: 501, title: "Stabilan katalog proizvoda i ponovljive promocije", progress: 40, target: "40% cilja" }
+        ],
+        Godišnji: [
+          { id: 601, title: "Održiv biznis digitalnih proizvoda sa jasnim sistemima", progress: 35, target: "Godišnji plan" }
+        ]
+      },
+      courses: [
+        {
+          id: 1,
+          title: "Primer kursa: Od ideje do prvog digitalnog proizvoda",
+          price: "79 €",
+          students: 20,
+          revenue: "1.580 €",
+          status: "Aktivan",
+          link: "https://primer-sajta.com/kurs-1",
+          modules: ["Modul 1: Izbor teme i publike", "Modul 2: Kreiranje proizvoda", "Modul 3: Objava i prodaja"]
+        }
+      ],
+      products: [
+        {
+          id: 1,
+          title: "Primer paketa: 50 AI Promptova za Kreatore",
+          category: "Prompt paket",
+          price: "27 €",
+          sold: 45,
+          status: "Aktivno",
+          promptText: "Napiši 5 ideja za kratak video na temu [TEMA] za publiku kojoj je cilj [CILJ], sa jasnim uvodom i pozivom na akciju."
+        }
+      ],
+      launches: [
+        {
+          id: 1,
+          name: "Primer kampanje: Lansiranje novog paketa",
+          product: "Primer paketa: 50 AI Promptova",
+          prelaunch: "Dan 1–3",
+          launchDate: "Dan 4",
+          closeDate: "Dan 8",
+          goal: "1.500 €",
+          progress: 50,
+          emailsCount: "3 mejla u planu"
+        }
+      ],
+      weeklySchedule: [
+        { day: "Pon", time: "10:00", format: "Reel", network: "Instagram", title: "Primer objave: Brz savet za rad" },
+        { day: "Uto", time: "10:00", format: "Email", network: "Newsletter", title: "Primer newslettera + 1 prompt" },
+        { day: "Sre", time: "14:00", format: "Carousel", network: "Instagram", title: "Primer vodiča u slajdovima" },
+        { day: "Čet", time: "17:00", format: "Reel", network: "TikTok", title: "Primer videa: Česta greška i rešenje" },
+        { day: "Pet", time: "12:00", format: "Story", network: "Instagram", title: "Primer podsetnika na ponudu" },
+        { day: "Sub", time: "11:00", format: "Post", network: "Pinterest", title: "Primer vizuelnog podsetnika" },
+        { day: "Ned", time: "18:00", format: "Story", network: "Instagram", title: "Primer pregleda nedelje" }
+      ],
+      batchItems: [
+        { id: 1, title: "Primer Batch serije: Saveti za kreatore", stage: "Spremno za snimanje", platform: "Instagram / TikTok", hook: "Evo kako da lakše organizuješ pripremu sledećeg proizvoda..." }
+      ],
+      newsletters: [
+        { id: 1, subject: "Dobrodošlica: Tvoj besplatni vodič je spreman", type: "Welcome sekvenca", date: "Automatski", openRate: "50%", status: "Aktivan" }
+      ],
+      calendarEvents: [
+        { id: 1, date: "2026-12-10", time: "10:00", format: "Reel", network: "Instagram", title: "Primer objave u mesečnom kalendaru" },
+        { id: 2, date: "2026-12-15", time: "11:00", format: "Email", network: "Newsletter", title: "Primer promo mejla u kalendaru" }
+      ]
+    };
+
+    let appData = JSON.parse(localStorage.getItem("creator_hub_clean_data")) || JSON.parse(JSON.stringify(defaultData));
+    let currentView = "home";
+    let selectedGoalPeriod = "Dnevni";
+    let selectedCourseId = null;
+    let calYear = 2026;
+    let calMonth = 11;
+
+    function saveData() {
+      localStorage.setItem("creator_hub_clean_data", JSON.stringify(appData));
+    }
+
+    function navigate(view, btn) {
+      currentView = view;
+      selectedCourseId = null;
+      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderCurrentView();
+    }
+
+    function renderCurrentView() {
+      const container = document.getElementById("viewContainer");
+      const q = document.getElementById("globalSearch").value.toLowerCase();
+
+      if (currentView === "home") renderHome(container);
+      else if (currentView === "goals") renderGoals(container);
+      else if (currentView === "courses") renderCourses(container, q);
+      else if (currentView === "products") renderProducts(container, q);
+      else if (currentView === "launches") renderLaunches(container, q);
+      else if (currentView === "social") renderSocial(container);
+      else if (currentView === "calendar") renderCalendar(container);
+      else if (currentView === "newsletter") renderNewsletter(container, q);
+    }
+
+    function renderHome(el) {
+      el.innerHTML = `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Komandni centar</h1>
+            <p class="page-subtitle">Pregled ciljeva, kurseva, prompt paketa, lansiranja i sadržaja na jednom mestu.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openQuickAddModal()">+ Brzo dodaj</button>
+        </div>
+
+        <div class="hero-banner">
+          <div>
+            <h2>Fokus dana & sistema</h2>
+            <p>${appData.bannerQuote}</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Kursevi</div><div class="kpi-value">${appData.courses.length}</div><div class="progress-bar"><div class="progress-fill" style="width:70%"></div></div></div>
+          <div class="kpi-card"><div class="kpi-label">Proizvodi & Promptovi</div><div class="kpi-value">${appData.products.length}</div><div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div></div>
+          <div class="kpi-card"><div class="kpi-label">Kampanje lansiranja</div><div class="kpi-value">${appData.launches.length}</div><div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div></div>
+          <div class="kpi-card"><div class="kpi-label">Newsletter poruke</div><div class="kpi-value">${appData.newsletters.length}</div><div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div></div>
+        </div>
+
+        <div class="big-card">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">Top 3 poteza za novac danas</h3>
+              <p class="card-meta">Označavaj završene zadatke tokom dana</p>
+            </div>
+            <span class="badge badge-bordo">Danas</span>
+          </div>
+          <div style="margin-top:12px;">
+            ${appData.moneyActions.map(item => `
+              <div class="todo-item">
+                <div class="todo-left">
+                  <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleMoneyAction(${item.id})" />
+                  <div>
+                    <span class="badge badge-prep" style="margin-right:6px;">${item.type}</span>
+                    <span class="${item.done ? "done-text" : ""}">${item.text}</span>
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGoals(el) {
+      const periods = ["Dnevni", "Nedeljni", "Mesečni", "Tromesečni", "Polugodišnji", "Godišnji"];
+      const list = appData.goals[selectedGoalPeriod] || [];
+      el.innerHTML = `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Kaskadni ciljevi</h1>
+            <p class="page-subtitle">Praćenje ciljeva od dnevnih koraka do godišnjeg plana.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openAddGoalModal()">+ Dodaj cilj</button>
+        </div>
+        <div class="sub-tabs">
+          ${periods.map(p => `<button class="tab-pill ${selectedGoalPeriod === p ? "active" : ""}" onclick="selectedGoalPeriod='${p}'; renderGoals(document.getElementById('viewContainer'))">${p}</button>`).join("")}
+        </div>
+        <div class="cards-grid-2">
+          ${list.map(g => `
+            <div class="big-card">
+              <div class="card-top">
+                <div><h3 class="card-title">${g.title}</h3><p class="card-meta">Cilj: ${g.target}</p></div>
+                <span class="badge badge-bordo">${g.progress}%</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${g.progress}%"></div></div>
+              <div class="card-actions"><button class="btn" onclick="boostGoal('${selectedGoalPeriod}', ${g.id})">+10% Napredak</button></div>
+            </div>
+          `).join("")}
+          <div class="add-card-box" onclick="openAddGoalModal()"><div class="add-plus">+</div><h3>Dodaj cilj (${selectedGoalPeriod})</h3><p>Unesi novi cilj i prati napredak</p></div>
+        </div>
+      `;
+    }
+
+    function renderCourses(el, q) {
+      if (selectedCourseId !== null) {
+        const c = appData.courses.find(x => x.id === selectedCourseId);
+        if (c) {
+          el.innerHTML = `
+            <div class="page-header">
+              <div>
+                <button class="btn" style="margin-bottom:10px;" onclick="selectedCourseId=null; renderCourses(document.getElementById('viewContainer'), '')">← Nazad na kurseve</button>
+                <h1 class="page-title">${c.title}</h1>
+                <p class="page-subtitle">${c.link}</p>
+              </div>
+              <span class="badge badge-active">${c.status}</span>
+            </div>
+            <div class="big-card">
+              <h3 class="card-title">Moduli kursa</h3>
+              <div style="margin-top:12px;">
+                ${c.modules.map((m, i) => `<div class="todo-item"><strong>${i + 1}. ${m}</strong></div>`).join("")}
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-primary" onclick="addModuleToCourse(${c.id})">+ Dodaj modul</button>
+                <button class="btn" onclick="copyText('${c.link}')">Kopiraj link</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+      }
+      const list = appData.courses.filter(c => c.title.toLowerCase().includes(q));
+      el.innerHTML = `
+        <div class="page-header">
+          <div><h1 class="page-title">Kursevi</h1><p class="page-subtitle">Klikni na kurs da vidiš i dopuniš njegove module.</p></div>
+          <button class="btn btn-primary" onclick="openAddCourseModal()">+ Dodaj novi kurs</button>
+        </div>
+        <div class="cards-grid-2">
+          ${list.map(c => `
+            <div class="big-card">
+              <div class="card-top">
+                <div><h3 class="card-title">${c.title}</h3><p class="card-meta">${c.modules.length} modula</p></div>
+                <span class="badge badge-active">${c.status}</span>
+              </div>
+              <div class="card-stats-row">
+                <div class="stat-mini"><span>Cena</span><strong>${c.price}</strong></div>
+                <div class="stat-mini"><span>Polaznici</span><strong>${c.students}</strong></div>
+                <div class="stat-mini"><span>Prihod</span><strong>${c.revenue}</strong></div>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-primary" onclick="selectedCourseId=${c.id}; renderCourses(document.getElementById('viewContainer'), '')">Otvori detalje →</button>
+              </div>
+            </div>
+          `).join("")}
+          <div class="add-card-box" onclick="openAddCourseModal()"><div class="add-plus">+</div><h3>Dodaj novi kurs</h3><p>Kreiraj karticu kursa sa cenom i modulima</p></div>
+        </div>
+      `;
+    }
+
+    function renderProducts(el, q) {
+      const list = appData.products.filter(p => p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+      el.innerHTML = `
+        <div class="page-header">
+          <div><h1 class="page-title">Digitalni proizvodi & Promptovi</h1><p class="page-subtitle">Katalog proizvoda i promptova sa kopiranjem jednim klikom.</p></div>
+          <button class="btn btn-primary" onclick="openAddProductModal()">+ Dodaj proizvod / prompt</button>
+        </div>
+        <div class="cards-grid-2">
+          ${list.map(p => `
+            <div class="big-card">
+              <div class="card-top">
+                <div><h3 class="card-title">${p.title}</h3><p class="card-meta">${p.category}</p></div>
+                <span class="badge badge-bordo">${p.status}</span>
+              </div>
+              <div class="card-stats-row">
+                <div class="stat-mini"><span>Cena</span><strong>${p.price}</strong></div>
+                <div class="stat-mini"><span>Prodato</span><strong>${p.sold}</strong></div>
+                <div class="stat-mini"><span>Format</span><strong>Digital</strong></div>
+              </div>
+              <div style="background:var(--bg); padding:12px; border-radius:10px; border:1px solid var(--border); font-size:13px;">"${p.promptText}"</div>
+              <div class="card-actions"><button class="btn btn-primary" onclick="copyText(\`${p.promptText.replace(/`/g, "'")}\`)">📋 Kopiraj prompt</button></div>
+            </div>
+          `).join("")}
+          <div class="add-card-box" onclick="openAddProductModal()"><div class="add-plus">+</div><h3>Dodaj proizvod ili prompt</h3><p>Dodaj novi prompt paket, vodič ili šablon</p></div>
+        </div>
+      `;
+    }
+
+    function renderLaunches(el, q) {
+      const list = appData.launches.filter(l => l.name.toLowerCase().includes(q));
+      el.innerHTML = `
+        <div class="page-header">
+          <div><h1 class="page-title">Datumi lansiranja</h1><p class="page-subtitle">Faze kampanje: zagrevanje, otvaranje prodaje i zatvaranje.</p></div>
+          <button class="btn btn-primary" onclick="openAddLaunchModal()">+ Dodaj lansiranje</button>
+        </div>
+        <div class="cards-grid-2">
+          ${list.map(l => `
+            <div class="big-card">
+              <div class="card-top">
+                <div><h3 class="card-title">${l.name}</h3><p class="card-meta">${l.product} • ${l.emailsCount}</p></div>
+                <span class="badge badge-bordo">Cilj: ${l.goal}</span>
+              </div>
+              <div class="card-stats-row">
+                <div class="stat-mini"><span>Pre-launch</span><strong>${l.prelaunch}</strong></div>
+                <div class="stat-mini"><span>Launch</span><strong>${l.launchDate}</strong></div>
+                <div class="stat-mini"><span>Close</span><strong>${l.closeDate}</strong></div>
+              </div>
+            </div>
+          `).join("")}
+          <div class="add-card-box" onclick="openAddLaunchModal()"><div class="add-plus">+</div><h3>Dodaj datum lansiranja</h3><p>Postavi ključne datume kampanje i cilj</p></div>
+        </div>
+      `;
+    }
+
+    function renderSocial(el) {
+      const days = ["Pon", "Uto", "Sre", "Čet", "Pet", "Sub", "Ned"];
+      el.innerHTML = `
+        <div class="page-header">
+          <div><h1 class="page-title">Nedeljni plan & Batch</h1><p class="page-subtitle">Nedeljni raspored po danima i priprema objava u serijama.</p></div>
+          <button class="btn btn-primary" onclick="openAddBatchModal()">+ Dodaj u Batch</button>
+        </div>
+        <div class="week-grid" style="margin-bottom:24px;">
+          ${days.map(d => {
+            const slots = appData.weeklySchedule.filter(s => s.day === d);
+            return `<div class="day-col"><div class="day-header"><span>${d}</span><span>${slots.length}</span></div>${slots.map(s => `<div class="slot-item"><div class="slot-time">${s.time} • ${s.network}</div><div style="font-weight:600;">${s.title}</div><span class="slot-tag">${s.format}</span></div>`).join("")}</div>`;
+          }).join("")}
+        </div>
+        <div class="cards-grid-2">
+          ${appData.batchItems.map(b => `
+            <div class="big-card">
+              <div class="card-top"><div><h3 class="card-title">${b.title}</h3><p class="card-meta">${b.platform}</p></div><span class="badge badge-prep">${b.stage}</span></div>
+              <div style="background:var(--bg); padding:12px; border-radius:10px; border:1px solid var(--border); font-size:13.5px;"><strong>Hook:</strong> "${b.hook}"</div>
+            </div>
+          `).join("")}
+          <div class="add-card-box" onclick="openAddBatchModal()"><div class="add-plus">+</div><h3>Dodaj u Batch produkciju</h3><p>Pripremi novu ideju, hook i fazu rada</p></div>
+        </div>
+      `;
+    }
+
+    function renderCalendar(el) {
+      if (!appData.calendarEvents) appData.calendarEvents = [];
+      const monthNames = ["Januar","Februar","Mart","April","Maj","Jun","Jul","Avgust","Septembar","Oktobar","Novembar","Decembar"];
+      const dayNames = ["Pon","Uto","Sre","Čet","Pet","Sub","Ned"];
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const offset = firstDay === 0 ? 6 : firstDay - 1;
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+      let cells = "";
+      for (let i = 0; i < offset; i++) cells += `<div class="month-cell empty"></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const fullDate = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const events = appData.calendarEvents.filter(e => e.date === fullDate);
+        cells += `
+          <div class="month-cell" onclick="openAddCalEvent('${fullDate}')">
+            <div class="cell-date"><span>${d}.</span><span>+</span></div>
+            ${events.map(ev => `<div class="cal-event ${ev.format === 'Email' ? 'email' : ''}"><strong>${ev.time}</strong> [${ev.format}] ${ev.title}</div>`).join("")}
+          </div>
+        `;
+      }
+
+      el.innerHTML = `
+        <div class="page-header">
+          <div><h1 class="page-title">Kalendar objava</h1><p class="page-subtitle">Klikni na bilo koji datum da dodaš objavu ili mejl.</p></div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <button class="btn" onclick="changeCalMonth(-1)">← Prethodni</button>
+            <strong style="font-size:17px; color:var(--primary);">${monthNames[calMonth]} ${calYear}</strong>
+            <button class="btn" onclick="changeCalMonth(1)">Sledeći →</button>
+          </div>
+        </div>
+        <div class="month-grid">
+          ${dayNames.map(n => `<div class="month-day-name">${n}</div>`).join("")}
+          ${cells}
+        </div>
+      `;
+    }
+
+    function changeCalMonth(step) {
+      calMonth += step;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar(document.getElementById("viewContainer"));
+    }
+
+    function openAddCalEvent(dateStr) {
+      openModal(`
+        <div class="card-top" style="margin-bottom:14px;"><h2 class="card-title">Dodaj objavu (${dateStr})</h2><button class="btn" onclick="closeModal('formModal')">✕</button></div>
+        <div class="form-group"><label>Vreme</label><input id="ceTime" value="18:00"></div>
+        <div class="form-group"><label>Format</label><select id="ceFormat"><option>Reel</option><option>Carousel</option><option>Story</option><option>Email</option><option>Post</option></select></div>
+        <div class="form-group"><label>Mreža</label><input id="ceNet" value="Instagram"></div>
+        <div class="form-group"><label>Naslov / Tema</label><input id="ceTitle" placeholder="Naslov objave..."></div>
+        <button class="btn btn-primary" onclick="saveCalEvent('${dateStr}')">Sačuvaj</button>
+      `);
+    }
+
+    function saveCalEvent(dateStr) {
+      const title = document.getElementById("ceTitle").value;
+      if (!title) return;
+      appData.calendarEvents.push({
+        id: Date.now(), date: dateStr,
+        time: document.getElementById("ceTime").value,
+        format: document.getElementById("ceFormat").value,
+        network: document.getElementById("ceNet").value,
+        title
+      });
+      saveData(); closeModal("formModal"); renderCalendar(document.getElementById("viewContainer"));
+    }
+
+    function renderNewsletter(el, q) {
+      const list = appData.newsletters.filter(n => n.subject.toLowerCase().includes(q));
+      el.innerHTML = `
+        <div class="page-header">
+          <div><h1 class="page-title">E-mail & Newsletter</h1><p class="page-subtitle">Planiranje newslettera, welcome mejlova i kampanja.</p></div>
+          <button class="btn btn-primary" onclick="openAddNewsletterModal()">+ Dodaj mejl</button>
+        </div>
+        <div class="cards-grid-2">
+          ${list.map(n => `
+            <div class="big-card">
+              <div class="card-top"><div><h3 class="card-title">${n.subject}</h3><p class="card-meta">${n.type} • ${n.date}</p></div><span class="badge badge-active">${n.status}</span></div>
+              <div class="card-stats-row">
+                <div class="stat-mini"><span>Open Rate</span><strong>${n.openRate}</strong></div>
+                <div class="stat-mini"><span>Tip</span><strong>${n.type}</strong></div>
+                <div class="stat-mini"><span>Status</span><strong>${n.status}</strong></div>
+              </div>
+            </div>
+          `).join("")}
+          <div class="add-card-box" onclick="openAddNewsletterModal()"><div class="add-plus">+</div><h3>Dodaj novi mejl / newsletter</h3><p>Unesi naslov mejla, tip i datum slanja</p></div>
+        </div>
+      `;
+    }
+
+    function toggleMoneyAction(id) {
+      const item = appData.moneyActions.find(x => x.id === id);
+      if (item) { item.done = !item.done; saveData(); renderCurrentView(); }
+    }
+    function boostGoal(period, id) {
+      const g = appData.goals[period].find(x => x.id === id);
+      if (g) { g.progress = Math.min(100, g.progress + 10); saveData(); renderCurrentView(); }
+    }
+    function addModuleToCourse(id) {
+      const name = prompt("Naziv novog modula:");
+      if (name) { const c = appData.courses.find(x => x.id === id); if (c) { c.modules.push(name); saveData(); renderCurrentView(); } }
+    }
+    function copyText(txt) { navigator.clipboard.writeText(txt); alert("Kopirano!"); }
+    function openModal(html) { document.getElementById("formModalContent").innerHTML = html; document.getElementById("formModal").classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function openQuickAddModal() {
+      openModal(`
+        <div class="card-top" style="margin-bottom:14px;"><h2 class="card-title">Brzo dodavanje</h2><button class="btn" onclick="closeModal('formModal')">✕</button></div>
+        <div style="display:grid; gap:10px;">
+          <button class="btn btn-primary" onclick="openAddCourseModal()">+ Novi kurs</button>
+          <button class="btn btn-primary" onclick="openAddProductModal()">+ Novi proizvod / prompt</button>
+          <button class="btn btn-primary" onclick="openAddLaunchModal()">+ Novi datum lansiranja</button>
+          <button class="btn btn-primary" onclick="openAddBatchModal()">+ Nova stavka u Batch</button>
+          <button class="btn btn-primary" onclick="openAddNewsletterModal()">+ Novi mejl / newsletter</button>
+        </div>
+      `);
+    }
+
+    function openAddCourseModal() {
+      openModal(`
+        <div class="card-top" style="margin-bottom:14px;"><h2 class="card-title">Dodaj novi kurs</h2><button class="btn" onclick="closeModal('formModal')">✕</button></div>
+        <div class="form-group"><label>Naziv kursa</label><input id="cTitle"></div>
+        <div class="form-group"><label>Cena</label><input id="cPrice" value="79 €"></div>
+        <div class="form-group"><label>Link</label><input id="cLink" value="https://..."></div>
+        <button class="btn btn-primary" onclick="saveCourse()">Sačuvaj</button>
+      `);
+    }
+    function saveCourse() {
+      const title = document.getElementById("cTitle").value;
+      if (!title) return;
+      appData.courses.push({ id: Date.now(), title, price: document.getElementById("cPrice").value, students: 0, revenue: "0 €", status: "Aktivan", link: document.getElementById("cLink").value, modules: ["Modul 1: Uvod"] });
+      saveData(); closeModal("formModal"); currentView = "courses"; renderCurrentView();
+    }
+
+    function openAddProductModal() {
+      openModal(`
+        <div class="card-top" style="margin-bottom:14px;"><h2 class="card-title">Dodaj proizvod / prompt</h2><button class="btn" onclick="closeModal('formModal')">✕</button></div>
+        <div class="form-group"><label>Naziv</label><input id="pTitle"></div>
+        <div class="form-group"><label>Kategorija</label><input id="pCat" value="Prompt paket"></div>
+        <div class="form-group"><label>Cena</label><input id="pPrice" value="27 €"></div>
+        <div class="form-group"><label>Tekst prompta</label><textarea id="pPrompt"></textarea></div>
+        <button class="btn btn-primary" onclick="saveProduct()">Sačuvaj</button>
+      `);
+    }
+    function saveProduct() {
+      const title = document.getElementById("pTitle").value;
+      if (!title) return;
+      appData.products.push({ id: Date.now(), title, category: document.getElementById("pCat").value, price: document.getElementById("pPrice").value, sold: 0, status: "Aktivno", promptText: document.getElementById("pPrompt").value || "Novi prompt" });
+      saveData(); closeModal("formModal"); currentView = "products"; renderCurrentView();
+    }
+
+    function openAddLaunchModal() {
+      openModal(`
+        <div class="card-top" style="margin-bottom:14px;"><h2 class="card-title">Dodaj lansiranje</h2><button class="btn" onclick="closeModal('formModal')">✕</button></div>
+        <div class="form-group"><label>Naziv kampanje</label><input id="lName"></div>
+        <div class="form-group"><label>Proizvod</label><input id="lProd"></div>
+        <div class="form-group"><label>Pre-launch</label><input id="lPre" value="Dan 1–3"></div>
+        <div class="form-group"><label>Datum lansiranja</label><input id="lOpen" value="Dan 4"></div>
+        <div class="form-group"><label>Zatvaranje</label><input id="lClose" value="Dan 8"></div>
+        <div class="form-group"><label>Cilj</label><input id="lGoal" value="1.500 €"></div>
+        <button class="btn btn-primary" onclick="saveLaunch()">Sačuvaj</button>
+      `);
+    }
+    function saveLaunch() {
+      const name = document.getElementById("lName").value;
+      if (!name) return;
+      appData.launches.push({ id: Date.now(), name, product: document.getElementById("lProd").value || "Ponuda", prelaunch: document.getElementById("lPre").value, launchDate: document.getElementById("lOpen").value, closeDate: document.getElementById("lClose").value, goal: document.getElementById("lGoal").value, progress: 20, emailsCount: "3 mejla" });
+      saveData(); closeModal("formModal"); currentView = "launches"; renderCurrentView();
+    }
+
+    function openAddBatchModal() {
+      openModal(`
+        <div class="card-top" style="margin-bottom:14px;"><h2 class="card-title">Dodaj u Batch</h2><button class="btn" onclick="closeModal('formModal')">✕</button></div>
+        <div class="form-group"><label>Naslov</label><input id="bTitle"></div>
+        <div class="form-group"><label>Mreža</label><input id="bPlat" value="Instagram"></div>
+        <div class="form-group"><label>Hook</label><textarea id="bHook"></textarea></div>
+        <button class="btn btn-primary" onclick="saveBatch()">Sačuvaj</button>
+      `);
+    }
+    function saveBatch() {
+      const title = document.getElementById("bTitle").value;
+      if (!title) return;
+      appData.batchItems.push({ id: Date.now(), title, platform: document.getElementById("bPlat").value, stage: "Spremno za snimanje", hook: document.getElementById("bHook").value || "Hook..." });
+      saveData(); closeModal("formModal"); currentView = "social"; renderCurrentView();
+    }
+
+    function openAddNewsletterModal() {
+      openModal(`
+        <div class="card-top" style="margin-bottom:14px;"><h2 class="card-title">Dodaj mejl / newsletter</h2><button class="btn" onclick="closeModal('formModal')">✕</button></div>
+        <div class="form-group"><label>Subject line</label><input id="nSub"></div>
+        <div class="form-group"><label>Tip</label><input id="nType" value="Newsletter"></div>
+        <div class="form-group"><label>Datum</label><input id="nDate" value="Po rasporedu"></div>
+        <button class="btn btn-primary" onclick="saveNewsletter()">Sačuvaj</button>
+      `);
+    }
+    function saveNewsletter() {
+      const subject = document.getElementById("nSub").value;
+      if (!subject) return;
+      appData.newsletters.push({ id: Date.now(), subject, type: document.getElementById("nType").value, date: document.getElementById("nDate").value, openRate: "—", status: "Nacrt" });
+      saveData(); closeModal("formModal"); currentView = "newsletter"; renderCurrentView();
+    }
+
+    function openAddGoalModal() {
+      openModal(`
+        <div class="card-top" style="margin-bottom:14px;"><h2 class="card-title">Dodaj cilj (${selectedGoalPeriod})</h2><button class="btn" onclick="closeModal('formModal')">✕</button></div>
+        <div class="form-group"><label>Naziv cilja</label><input id="gTitle"></div>
+        <div class="form-group"><label>Target</label><input id="gTarget" value="100%"></div>
+        <button class="btn btn-primary" onclick="saveGoal()">Sačuvaj</button>
+      `);
+    }
+    function saveGoal() {
+      const title = document.getElementById("gTitle").value;
+      if (!title) return;
+      appData.goals[selectedGoalPeriod].push({ id: Date.now(), title, target: document.getElementById("gTarget").value, progress: 15 });
+      saveData(); closeModal("formModal"); currentView = "goals"; renderCurrentView();
+    }
+
+    function openThemeModal() { document.getElementById("themeModal").classList.add("open"); }
+    function applyPreset(primary, dark, bg, card, accent) {
+      document.getElementById("hexPrimary").value = primary;
+      document.getElementById("hexBg").value = bg;
+      document.getElementById("hexCard").value = card;
+      document.getElementById("hexAccent").value = accent;
+      document.documentElement.style.setProperty("--primary", primary);
+      document.documentElement.style.setProperty("--primary-dark", dark);
+      document.documentElement.style.setProperty("--primary-light", primary);
+      document.documentElement.style.setProperty("--bg", bg);
+      document.documentElement.style.setProperty("--card", card);
+      document.documentElement.style.setProperty("--accent", accent);
+    }
+    function updateCustomColors() {
+      const p = document.getElementById("hexPrimary").value;
+      const bg = document.getElementById("hexBg").value;
+      const c = document.getElementById("hexCard").value;
+      const a = document.getElementById("hexAccent").value;
+      if (/^#[0-9A-F]{6}$/i.test(p)) { document.documentElement.style.setProperty("--primary", p); document.documentElement.style.setProperty("--primary-dark", p); document.documentElement.style.setProperty("--primary-light", p); }
+      if (/^#[0-9A-F]{6}$/i.test(bg)) document.documentElement.style.setProperty("--bg", bg);
+      if (/^#[0-9A-F]{6}$/i.test(c)) document.documentElement.style.setProperty("--card", c);
+      if (/^#[0-9A-F]{6}$/i.test(a)) document.documentElement.style.setProperty("--accent", a);
+    }
+    function updateFonts() {
+      const val = document.getElementById("fontSelector").value.split("|");
+      document.documentElement.style.setProperty("--font-heading", val[0]);
+      document.documentElement.style.setProperty("--font-body", val[1]);
+    }
+    function updateBrandName(val) { document.getElementById("brandNameDisplay").textContent = val || "Creator Business Hub"; }
+    function uploadLogo(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) { document.getElementById("logoCircle").innerHTML = `<img src="${e.target.result}" alt="Logo" />`; };
+      reader.readAsDataURL(file);
+    }
+
+    function toggleDemoMode() {
+      appData.demoMode = !appData.demoMode;
+      const btn = document.getElementById("demoToggleBtn");
+      if (appData.demoMode) {
+        appData = JSON.parse(JSON.stringify(defaultData));
+        btn.textContent = "Režim: Demo Primeri (ON)";
+      } else {
+        appData.courses = [];
+        appData.products = [];
+        appData.launches = [];
+        appData.batchItems = [];
+        appData.newsletters = [];
+        appData.calendarEvents = [];
+        btn.textContent = "Režim: Prazan Šablon (OFF)";
+      }
+      saveData();
+      renderCurrentView();
+    }
+
+    function exportBackup() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
+      const dl = document.createElement("a");
+      dl.setAttribute("href", dataStr);
+      dl.setAttribute("download", "creator-business-hub-backup.json");
+      document.body.appendChild(dl);
+      dl.click();
+      dl.remove();
+    }
+
+    renderCurrentView();
+  </script>
+</body>
+</html>
