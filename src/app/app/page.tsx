@@ -1,72 +1,47 @@
-
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import HubDashboard from "./hub-dashboard";
 
 export default async function WorkspacePage() {
   const supabase = await createClient();
 
   const {
     data: { user },
+    error: authError,
   } = await supabase.auth.getUser();
 
-  if (!user) redirect("/login");
+  if (authError || !user) {
+    redirect("/login");
+  }
 
   const { data: membership, error: membershipError } = await supabase
     .from("workspace_memberships")
-    .select("workspace_id, role, workspaces(name)")
+    .select("workspace_id")
     .eq("user_id", user.id)
     .limit(1)
     .maybeSingle();
 
-  if (membershipError) {
-    console.error(
-      "Greška pri učitavanju članstva:",
-      membershipError.message
+  if (membershipError || !membership) {
+    return (
+      <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 24 }}>
+        <section style={{ maxWidth: 560, textAlign: "center" }}>
+          <h1>Radni prostor nije pronađen</h1>
+          <p>Za ovaj nalog još nije kreiran ili dodeljen radni prostor. Obrati se administratoru.</p>
+          <form action="/auth/signout" method="post">
+            <button type="submit">Odjava</button>
+          </form>
+        </section>
+      </main>
     );
   }
 
-  const workspace = Array.isArray(membership?.workspaces)
-    ? membership.workspaces[0] ?? null
-    : membership?.workspaces ?? null;
-
-  const workspaceId = membership?.workspace_id;
-
-  if (workspaceId) {
-    const [dataResult, settingsResult] = await Promise.all([
-      supabase
-        .from("workspace_data")
-        .select("data, schema_version, updated_at")
-        .eq("workspace_id", workspaceId)
-        .maybeSingle(),
-
-      supabase
-        .from("workspace_settings")
-        .select("brand_name, logo_url, theme")
-        .eq("workspace_id", workspaceId)
-        .maybeSingle(),
-    ]);
-
-    if (dataResult.error) {
-      console.error(
-        "Greška workspace_data:",
-        dataResult.error.message
-      );
-    }
-
-    if (settingsResult.error) {
-      console.error(
-        "Greška workspace_settings:",
-        settingsResult.error.message
-      );
-    }
-  }
-
   return (
-    <HubDashboard
-      workspaceName={workspace?.name ?? "Tvoj radni prostor"}
-      userEmail={user.email ?? ""}
-      role={membership?.role ?? "owner"}
-    />
+    <main style={{ width: "100%", height: "100vh", minHeight: "100dvh", overflow: "hidden" }}>
+      <iframe
+        title="Creator Business Hub"
+        src="/app/hub-frame"
+        style={{ display: "block", width: "100%", height: "100%", border: 0 }}
+        allow="clipboard-write"
+      />
+    </main>
   );
 }
